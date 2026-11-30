@@ -121,10 +121,6 @@ Call `kalshi_block_trade_pending` through `find_capability` with the exact count
 
 In Tandem on the Mac, open **More › Batch orders and cancel all › Batch orders** on the selected Kalshi account. Enter each **Market code**, **Action**, **Contracts** and limit. Check the count and total before choosing **Place _n_ bets**. An AI app can prepare the native batch review with `kalshi_batch_review`. Check each saved result separately.
 
-## How do I run the weather check?
-
-Use `weather_production_demo` to run the isolated fixture cycle and its replay check. It is a development test; it places no orders.
-
 ## How do I check the outcome of a Kalshi block trade?
 
 Use `kalshi_block_trade_outcomes` with the selected account, exact counterparty and the recorded intent ID where available. Include a venue proposal reference only with its intent. Tandem reconciles the existing outcome.

@@ -2,6 +2,10 @@
 
 Saved research and studies, forecasts, World records, news, digests and interests. Part of [How do I use Tandem with AI?](ai-how-to.md); the same sections are also found by `desk_guide` topic `ai-how-to` with a section.
 
+## How do I run a backtest or study now?
+
+Call `research_inputs` first: it lists each workbench's saved input ids and, for an empty one, the one real capture that fills it (a held stock, else the watchlist). Then call `run_research` with the operation and its exact fields: factor backtest, quant model, intraday replay, intraday walk-forward, intraday capture, research metrics or market views. Research places no orders and moves no money, so it runs at once in every AI mode, Research included, and returns a receipt with its run id. A walk-forward with no input id captures the default stock through the client's Tradier connection first. Nothing is invented: with no saved input and no symbol, the receipt says what to add.
+
 ## How do I change or check a saved-input research alert?
 
 Read `desk_records` with section `alert_rules`. Use `review_research_alert` to create, edit, delete or evaluate the exact rule. For saved rules pass the rule ID and revision. Confirm in Tandem. An evaluation can send a notification when the saved rule enables delivery. Use the workspace watch tools for alerts attached to a workspace.
@@ -123,7 +127,7 @@ Use `save_market_interests` with the three lists. Three empty lists save Skip. U
 
 ## How do I run saved research or refresh World sources?
 
-Use `queue_prediction_research` for an exact retained dataset, market, as-of cutoff and query. Use `run_local_research_job` or `run_prediction_research_job` with the exact saved job ID, then confirm its run in Tandem. Use `analyze_public_wallet` with the public address and optional regime date. Use `research_collector_status` for the weather, source inbox and supervisor reads. Use `capture_world_public_references` with a profile shown in the World inbox, and `unmute_holdings_news` with the saved key.
+Prediction research jobs (`queue_prediction_research`, `run_local_research_job`, `run_prediction_research_job`) need the local TradingAgents runtime, which Tandem does not ship: each job runs a language model, which would spend on the client's AI plan. On a Mac without it these tools are not offered; say so instead of guessing. Use `analyze_public_wallet` with the public address and optional regime date. Use `research_collector_status` for the weather, source inbox and supervisor reads. Use `capture_world_public_references` with a profile shown in the World inbox, and `unmute_holdings_news` with the saved key.
 
 ## How do I run every Desk team research role once?
 
@@ -158,3 +162,19 @@ Read `alert_channels` to see each channel (iPhone, Mac, ntfy, Discord, Telegram,
 Read `alert_quiet_hours` for quiet hours, the per-hour limit and what went out or was held this hour. Stop, an order Tandem could not confirm, and a held copy or hit limit on a Real account always reach your Mac and iPhone, even in quiet hours and over the limit. Read `phone_pairing_status` to see which pairing step an iPhone has reached (scanned, added to the Home Screen, notifications allowed, test received) and what to try if the test did not arrive.
 
 Use `alert_preview` to hear what a new alert would tell you ("You'll get a notification when AAPL goes above $250.00") without saving it. You create the alert in Tandem. An alert only tells you; it never places an order. After one fires you can snooze it, set another like it, or open the order page, where you review and confirm as always.
+
+## How do I see the official figure a Kalshi market settles on?
+
+Ask AI and paired AI apps use `settlement_source` with the market ticker. It returns the source, measure, value, period, previous value and source link. With a FRED key saved it also covers GDP, PCE, jobless claims, mortgage and home-price markets. For a market whose source publishes nothing readable, such as The Weather Company, ICE, AAA or TSA, it returns `settles_on_a_source_without_public_data` and the source’s name. A refused or rate-limited read returns `source_busy`. The last good value is kept with its time.
+
+## Which public data feeds can the AI read?
+
+- `trader_positioning`: CFTC Commitments of Traders, optional `market`.
+- `congress_bills`: optional `bill` (hr123, s45) or `laws`.
+- `energy_data`: EIA, optional `series`.
+- `crypto_onchain`: DefiLlama.
+- `crypto_market`: CoinGecko.
+- `central_bank_rates`: ECB, Bank of England and Bank of Japan.
+
+All are read only and need no key of the client’s own. EIA and Congress.gov use api.data.gov’s shared DEMO_KEY unless the client saved a free api.data.gov key.
+

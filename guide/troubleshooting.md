@@ -27,7 +27,7 @@ Two rules hold for every problem:
   - "Tandem found damage in its order records": open **Settings › Backup › Restore backup** and restore the newest good backup. After the restore, Resume works again.
   - "Tandem's order worker (or monitor) stopped after restarting too often": there is no fix you can do in the app. Selling and cancelling still work. Save diagnostics and email contact@monchera.com.
 
-**Save diagnostics when** the desk stops again after a restart, or you don't understand the reason on the card. Use **Settings › Help and about › Diagnostics › Save diagnostics**.
+**Save diagnostics when** the desk stops again after a restart, or you don't understand the reason on the card. Use **Settings › Help and about › Diagnostics › Save diagnostics**. The file includes `crashes.json`: Tandem’s own macOS crash reports from the last 30 days, with the kind of crash and the top of the stack. It has no paths, user names or memory.
 
 ## A venue is disconnected
 

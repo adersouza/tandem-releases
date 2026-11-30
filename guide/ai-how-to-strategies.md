@@ -33,7 +33,7 @@ Use **Research** to read saved data and **Review** to prepare a proposal. Eligib
 - Use `research.source_tests` to read disclosure replays and wallet shadow tests. `run_source_test` uses retained evidence. `wallet_shadow_test` changes a research simulation. Use `research.leaders` before preparing `change_leader`. Use `change_research_list` to review a list save, refresh or suggestions.
 - Use `strategy.list`, `strategy.results` or `strategy.status` to get a strategy ID and revision. `copy_preset`, `bind`, `edit` and `budget` use the saved strategy. `set_loss_limit` uses the separate loss-limit revision from `status`. `prepare_orders` creates individual reviews for you to confirm in Tandem. `write_recap` uses your existing AI plan after confirmation and requires an AI connection allowed to read all accounts.
 - Use `alerts_and_health.routines`, `routine_history` or `archived_routines` first. Pass the exact ID and revision to `control_routine` to edit, pause, resume, archive, restore or run a routine. Restoring leaves it paused. Run now for a trading routine always needs your confirmation. Tandem rechecks hours, Stop and account authority when it runs.
-- Use `alerts_and_health.watchers`, `save_watcher` or `pause_watcher` to manage approved source watches. Use `import_autopilot_summary` for an official JSON document and the actual usage reference. The document is saved as research. Daily collection requires actual written permission. Read `tracking` for the current state.
+- Use `alerts_and_health.watchers`, `save_watcher` or `pause_watcher` to manage approved source watches. Use `import_portfolio_summary` for an official JSON document and the actual usage reference. The document is saved as research. Daily collection requires actual written permission. Read `tracking` for the current state.
 
 ## How do I save an Autopilot summary?
 
@@ -159,3 +159,15 @@ Your AI can read each routine's result since its strategy started (automate_rout
 Option orders go out only in market hours (9:30 to 16:00 New York time; index options such as SPX and XSP until 16:15), even where a venue would accept one earlier. Outside those hours Review holds the order and offers **Remind me at the open**. Read `alerts_and_health` › `option_reminders` for the saved reminders: waiting, paused by Stop, ready to review, cancelled or expired.
 
 A reminder holds the order the client was reviewing and nothing else. At the next open Tandem sends one push, "Your option order is ready to review", and adds it to Needs you; opening it reopens the normal Review with a fresh quote. A reminder never places, confirms or queues an order. One click cancels it, and a Stop pauses it. The AI can read reminders but cannot save or cancel them.
+
+## How do I run an AI Arena, and how are the models doing?
+
+The AI Arena lets several AI models (Claude, GPT, Grok, a local model) trade side by side, each on its own Kalshi subaccount with its own small budget. Each seat is an ordinary autonomous routine on exactly one account it does not share. Its budget is that account's saved grant, and every order goes through the same checks as any other: price caps, a fresh quote, limits and Stop new trades. To add a seat, create the routine on a free subaccount and choose its seat; the client sets each seat's budget. Read `arena_leaderboard` for the standings: each seat's return, drawdown and runs from saved records, and the model that actually answered. A figure Tandem cannot qualify shows as unknown and ranks last. Stop new trades halts every seat at once.
+
+## Is my strategy still working? (decay watch)
+
+Each day Tandem compares every live strategy and Arena seat with its own backtest: live Sharpe against backtest Sharpe, and live drawdown against the backtest's worst. The status moves only after several readings in a row (active, monitoring, decayed, disabled), so one bad day never raises an alarm. A strategy needs 30 days of live results before it gets a reading; until then it is unknown, never "healthy". When the status changes, Tandem sends one alert with a plain line. The watch never pauses, sells or changes anything; the client decides. Read `strategy_decay` for each strategy's status and line.
+
+## What are my trading habits?
+
+`trading_habits` reads the client's own Kalshi fills and settlements: wins and losses, calibration (what was paid against how often that side paid, by price band), how long winners and losers were held, trading in the 24 hours after a loss, and results by series. `habits_replay` replays the same closed bets under simple rules: as traded, held every bet to settlement, and leaving out bets opened within a day of a loss. Results are before fees and hypothetical. A market without a final result is left out and counted, never guessed. Both are read only and never place orders.

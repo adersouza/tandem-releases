@@ -4,6 +4,20 @@ The newest version is first. Tandem shows this once after each update.
 
 The changes below describe the version named in each heading. See [Safety](safety.md) and [Trading with your AI](trading-with-ai.md) for current behavior. Tandem is real only: a connected account trades once you accept the terms in Tandem, always inside its saved limits.
 
+## 1.0.231 - November 2026
+
+What's new
+
+- Tandem uses far less of your Mac at rest: with its window closed it does almost nothing until something needs you, and it still watches your orders, fills and Stop the whole time.
+- AI Arena is in the app: Automate → Routines shows each seat, sets each subaccount's budget in one press, and Settings → AI picks each seat's model.
+- Markets refreshes its full list only while you use Markets or search; search still answers at once from the saved list.
+- The bell's Mark all read clears the number, Needs you included, and each alert opens the page it's about.
+- Accounts are named and numbered the same way everywhere, your AI's brief included, and a total that covers only some accounts says how many.
+- Limits history shows every AI budget change with who made it and how.
+- A Kalshi read made for your order goes ahead of background reads, so Review answers sooner.
+- Quit is quicker, and Quit or update asks only when a routine is still running.
+- What's new opens only when there is something new to show.
+
 ## 1.0.69 - November 2026
 
 What's new

@@ -18,11 +18,11 @@ Coinbase trades spot crypto in Tandem, 24/7, with your own Coinbase account. Cho
 
 1. Sign in at the Coinbase Developer Platform (portal.cdp.coinbase.com) and open API Keys.
 2. Choose Create API key (a Secret API key for Advanced Trade). Pick the portfolio Tandem should trade (Default is fine).
-3. Under API restrictions tick View and Trade. Leave Transfer off unless you want Tandem to move money for you; each move still needs its own Confirm.
+3. Under API restrictions tick View and Trade. Add Transfer only to move money from Tandem; each move asks first.
 4. Under Advanced keep the signature algorithm ECDSA.
-5. IP allowlist: add this Mac’s public IP as x.x.x.x/32 (open api.ipify.org in Safari to see it), or choose to allow any IP if your home IP changes often.
+5. IP allowlist: add this Mac’s public IP as x.x.x.x/32 (api.ipify.org shows it), or allow any IP if yours changes.
 6. Create the key. Coinbase shows the key name (organizations/…/apiKeys/…) and the private key once.
-7. In Tandem, open Settings, Accounts and keys, press Add a connection and choose Coinbase. Use Paste from clipboard for the key name and the private key, then press Save and test connection.
+7. In Tandem, open Settings, Accounts and keys, press Add a connection, choose Coinbase. Paste from clipboard for both keys, then Save and test connection.
 
 If the test says the key is refused, check the IP allowlist and that View and Trade are ticked, then create a new key.
 
@@ -75,8 +75,8 @@ Webull connects your own US brokerage account. Settings › Accounts and keys �
 3. Open Access Credentials, then API Keys, and press Apply for API Service. Allow at least 1 to 2 business days for approval.
 4. Once approved, press Register an API Application. Name it Tandem, keep Market Data and Trading and leave two-step verification on. Press Submit. If you set a network restriction, include the address your Mac uses to reach Webull.
 5. In the Operate column press Generate Key. Webull shows the App Key and App Secret only once, so keep that window open.
-6. In Tandem, open Settings, Accounts and keys, press Add a connection and choose Webull. Use Paste from clipboard for both keys, then press Save and test connection.
-7. Tandem asks Webull for a token on its own. Within 5 minutes, open Menu, Messages, OpenAPI Notifications, then Check Now in the Webull app. Enter the texted code and tap Confirm. Tandem checks the account after approval. The account can trade once you accept the terms in setup. [Webull token guide](https://developer.webull.com/apis/docs/authentication/token/)
+6. In Tandem, open Settings, Accounts and keys, press Add a connection and choose Webull. Paste from clipboard for each key, then Save and test connection.
+7. Within 5 minutes, in the Webull app open Menu › Messages › OpenAPI Notifications › Check Now. Enter the texted code and tap Confirm. The account can trade once you accept the terms in setup. [Webull token guide](https://developer.webull.com/apis/docs/authentication/token/)
 
 Webull keys grant Market Data and Trading. Tandem stores keys on this Mac. You handle the application, key copy, texted code and approval.
 
@@ -88,7 +88,7 @@ If it doesn't connect:
 
 - Key refused? Use a matching App key and App secret from the same Webull environment. Check any IP restrictions in Developer Console.
 - Approval ran out? Press Reconnect. After 15 days without API use, press Create token again.
-- Quotes missing? On webull.com, open Advanced Quotes, then OpenAPI Advanced Quotes. Check your stocks, OPRA or futures permissions. Non-display access does not include a license to show quotes. [Market data FAQ](https://developer.webull.com/apis/docs/market-data-api/faq/)
+- Quotes missing? On webull.com, open Advanced Quotes › OpenAPI Advanced Quotes and check your stocks, OPRA or futures permissions. [Market data FAQ](https://developer.webull.com/apis/docs/market-data-api/faq/)
 - Crypto and event quotes need no extra plan. Check the fees for each trade in Review.
 - Webull busy? Wait a minute and test again. If you reset a key on Webull, replace both values in Tandem. [Rate limits](https://developer.webull.com/apis/docs/rate-limits/)
 - For AI research, open Settings, AI, then Market tools. Sign in to Webull with Non-Trading access. Trade proposals are reviewed in Tandem.
@@ -124,7 +124,7 @@ Perpetual futures. About 20 minutes, after Kalshi approves your Perps account, o
 2. Fill in the margin account application and accept the Kalshi Prime terms yourself, then wait for Kalshi's review and finish its short tutorial.
 3. Click your profile icon, then Account Settings, API Keys, Create New API Key. Name it Tandem Perps and give it Read and Trade only.
 4. Kalshi shows a Key ID and downloads the private key once, as a file. Don't open it in a browser or share it.
-5. In Tandem, open Settings, Accounts and keys, press Add a connection and choose Kalshi Perps. Paste the Key ID. Open the downloaded file, copy all of it, and press Paste from clipboard next to Private key.
+5. In Tandem, open Settings, Accounts and keys, press Add a connection, choose Kalshi Perps. Paste the Key ID; key file: Paste from clipboard.
 6. Press Save and test connection. When it says Connected, delete the downloaded file; Tandem keeps the key in the Keychain.
 
 Read and Trade only. Never Transfers or withdrawals. Perps use a separate Kalshi Prime account. Check your Perps trading fees and funding rates on Kalshi. Use the Perps portfolio for funding. Tandem cash movement is on by default; you can turn it off under **Settings › New features**. [Perps eligibility](https://help.kalshi.com/en/articles/15357656-applying-for-perpetuals-access) · [Perps fees](https://help.kalshi.com/en/articles/16071417-perps-fees-explained)
@@ -164,7 +164,7 @@ Under **AI apps on this Mac**, press **Connect an app** and choose Claude Deskto
 
 **If it doesn’t connect**
 
-- Sign-in unavailable? Use an API key, or use Set up sign-in if you manage Tandem’s app registration. If a saved secret changed, use **Update sign-in setup** after a failed attempt.
+- Can't sign in? Use an API key instead. If a saved secret changed, use **Update sign-in setup** after a failed attempt.
 - Wrong redirect address? In Alpaca Connect, enter the exact address from Copy callback address. Open a fresh sign-in after any correction.
 - Access refused? Check that you chose the same account type in Alpaca and Tandem.
 - Key refused? Paste the pair for the selected account. Replacing a key on Alpaca stops the old key.
@@ -178,7 +178,7 @@ In MCP, `holdings_and_accounts` action `venue_data` with `venue: tradier` lists 
 
 1. Open a Tradier brokerage account. Ask Tradier for the options level your trades need. [Options approvals](https://support.tradier.com/kb/guide/en/options-accounts-faq-DleSIPe16S/Steps/4507046)
 2. Sign in to Tradier and open API Access. Review the API agreement, then choose Generate Production Key if needed. Copy the key. [Tradier API Access](https://web.tradier.com/user/api)
-3. In Tandem, open Settings, Accounts and keys, press Add a connection, choose Tradier and press Continue with Tradier. Press Paste from clipboard next to Access token.
+3. In Tandem, open Settings, Accounts and keys, press Add a connection, choose Tradier and press Continue with Tradier. Paste from clipboard next to Access token.
 4. Press Save and test connection. The account can trade once you accept the terms in setup.
 
 Use **Review › Confirm** for orders you place from the Tandem ticket.
@@ -211,7 +211,7 @@ The retail developer portal issues an account key for reads and trading without 
 If it doesn't connect:
 
 - Key missing? Finish the identity check in the iPhone app or ask support@polymarket.us for help.
-- Key refused? Use the same sign-in as the iPhone app and paste the matching Key ID and Secret Key. If the secret is lost, make a new key.
+- Key refused? Use the iPhone app’s sign-in and its matching Key ID and Secret Key. Lost the secret? Make a new key.
 - Signature or time error? Turn on Set time automatically in the Mac’s Date & Time settings, then test again.
 - Quotes missing? Try the public quote again. If balances or orders are missing, test your account connection. [Public and authenticated API](https://docs.polymarket.us/api-reference/introduction)
 

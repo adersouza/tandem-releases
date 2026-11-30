@@ -58,4 +58,38 @@ Ask “Are my backups current?” The AI reads `backup_status`. Besides the dail
 
 Open **Accounts**, then **Risk by holding** on the Holdings card, or ask “Show my portfolio risk.” The AI reads `portfolio_risk` for the selected account’s holdings and shows each position’s share of the portfolio’s day-to-day swings, the portfolio’s annual volatility and Hierarchical Risk Parity weights for the same holdings. It places no order, and is not affected by Stop new trades. This is information, not advice: it does not say what to buy, sell or hold, it uses past daily closes that can change, and Tandem places no orders from it. It needs two to twelve USD stock holdings with matched recent daily closes; otherwise it says it can’t read them.
 
+## The official figure a Kalshi market settles on
+
+Ask “What does the official source say for KXGDP-27JUL29-T4.0?” or name any Kalshi market. The AI reads `settlement_source` and gives the latest official figure, its period and a link to the source:
+- Fed rate markets use the New York Fed.
+- CPI, jobs and unemployment markets use the saved BLS figures.
+- Yield markets use Treasury’s daily par yields, with the month’s high and low so far.
+- GDP, PCE, jobless claims, mortgage rate, home price and Chicago Fed markets use FRED on your free FRED key.
+- Oil and gas stock and Henry Hub markets use EIA.
+- Global temperature markets use NASA GISS, with the year so far and the record.
+
+A bet’s facts show the same figure. Some markets settle on a source with no public data, such as The Weather Company for temperature markets, ICE for oil and AAA for gas. For those it says so and shows nothing in its place.
+
+## Public data for research
+
+- **Who holds what:** “How are large speculators positioned in gold and crude oil?” The AI reads `trader_positioning`, the CFTC’s weekly Commitments of Traders report.
+- **Congress:** “What did Congress pass this month?” or “Where is H.R. 8552?” The AI reads `congress_bills` from Congress.gov.
+- **Energy:** “What are retail gasoline prices and crude stocks?” The AI reads `energy_data` from EIA.
+- **Crypto:** “How much money is in DeFi and stablecoins this week?” The AI reads `crypto_onchain` from DefiLlama. “What is the total crypto market value and Bitcoin’s share?” The AI reads `crypto_market` from CoinGecko.
+- **Other central banks:** “What are the ECB, Bank of England and Bank of Japan rates?” The AI reads `central_bank_rates`.
+
+These are public figures, each with its date, not signals. EIA and Congress.gov share a free limit of 10 reads an hour. A free api.data.gov key in **Settings › Accounts and keys** raises it to 1,000 an hour.
+
+## Compare option strategies
+
+Ask “Compare a call spread and a straddle on SPY for December.” The AI reads `option_compare` and shows up to four strategies side by side:
+- each one’s cost at expiry, its most gain and most loss, and its break-evens;
+- one shared grid of profit or loss at a later date, over prices 10% below to 10% above and implied volatility 10 points down to 10 points up.
+
+Each leg uses its own implied volatility. The answer includes the grid as CSV. It is a model, not a quote.
+
+## What a stock’s price implies
+
+A stock’s page shows **Valuation** when SEC filings give its free cash flow: operating cash flow minus capital spending for the latest fiscal year. Instead of a price target, Tandem works out how fast that cash flow would have to grow for ten years to justify today’s price, with the discount and terminal rates shown. Ask “What growth does NVDA’s price imply?” and the AI reads the same figures. Tandem makes no forecast.
+
 [Back to the Tandem client guide](client-guide.md)

@@ -50,10 +50,6 @@ Open **Follow** and read **Copy efficiency**: how closely your copies matched th
 
 A followed portfolio can hold a small crypto share. The **sleeve** card on **Strategy** shows that share for each crypto allocation strategy: its cadence, drift band, last rebalance, the next time it may rebalance, and the last reason a check was skipped. It is capped, and it counts separately from your watch-only wallets. Ask your AI for `strategy_status`.
 
-## How do I set up and read a virtual strategy?
-
-A virtual strategy only simulates. It never sends an order. On **Strategy**, choose **Configure a virtual strategy**, pick the rule, and read its runs. Your AI uses `virtual_strategy_setup` to set one up (you confirm in Tandem) and `virtual_strategy_run` and `virtual_strategy_research` to read results.
-
 ## How do I scan for day-trading candidates?
 
 In **Markets**, the **Day trading** section ranks candidates from the scan and shows the opening range and exit levels for each. Stocks can also be filtered in the **Screener**. It is a scan, not advice, and each level names its source. Your AI reads it with `stock_day_trading`.
